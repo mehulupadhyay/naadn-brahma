@@ -1,0 +1,58 @@
+{
+  "name": "naadn-brahma",
+  "productName": "Naadn Brahma",
+  "version": "1.0.0",
+  "description": "Desktop app for the local ACE-Step studio, with Indic lyrics.",
+  "main": "src/main.js",
+  "private": true,
+  "author": "mehulupadhyay",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test src/ace-home.test.js",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "app.naadn.brahma",
+    "productName": "Naadn Brahma",
+    "copyright": "Copyright © 2026 mehulupadhyay",
+    "asar": false,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "dir"
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "dir"
+      ],
+      "category": "public.app-category.music",
+      "icon": "assets/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "dir"
+      ],
+      "category": "Audio",
+      "icon": "assets/icon.png"
+    }
+  }
+}

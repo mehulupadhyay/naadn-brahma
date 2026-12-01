@@ -1,0 +1,5 @@
+url=https://github.com/ACE-Music/ACE-Step-1.5.git
+commit=ca1e85f
+name=ACE-Step 1.5
+license=MIT
+note=The Indic overlay in backend/overlay was written against this commit. Later ACE-Step commits may still accept the copy if those files have not moved.

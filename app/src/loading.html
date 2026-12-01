@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Naadn Brahma</title>
+  <style>
+    :root { color-scheme: dark; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #000;
+      color: #fff;
+      font-family: "Segoe UI", sans-serif;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wrap {
+      width: min(440px, 88vw);
+      text-align: center;
+    }
+    img {
+      width: min(320px, 70vw);
+      height: auto;
+    }
+    p {
+      margin: 28px 0 0;
+      font-size: 16px;
+    }
+    .detail {
+      margin-top: 8px;
+      min-height: 1.2em;
+      font-size: 13px;
+      color: #9a9a9a;
+    }
+    .bar {
+      margin: 22px auto 0;
+      width: 180px;
+      height: 2px;
+      background: #222;
+      position: relative;
+      overflow: hidden;
+    }
+    .bar i {
+      position: absolute;
+      left: -40%;
+      width: 40%;
+      height: 100%;
+      background: #fff;
+      animation: slide 1.1s ease-in-out infinite;
+    }
+    @keyframes slide {
+      from { left: -40%; }
+      to { left: 100%; }
+    }
+    button {
+      margin-top: 22px;
+      padding: 8px 18px;
+      border: 0;
+      background: #fff;
+      color: #000;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <img src="../assets/icon.png" alt="Naadn Brahma" />
+    <p id="msg">Starting Naadn Brahma…</p>
+    <div class="detail" id="detail"></div>
+    <div class="bar" id="bar"><i></i></div>
+    <button id="retry" class="hidden" type="button">Try again</button>
+  </div>
+  <script>
+    const msg = document.getElementById('msg');
+    const detail = document.getElementById('detail');
+    const bar = document.getElementById('bar');
+    const retry = document.getElementById('retry');
+    retry.addEventListener('click', () => window.ace.retry());
+    async function tick() {
+      if (!window.ace) return;
+      const status = await window.ace.getStatus();
+      if (!status) return;
+      msg.textContent = status.message || 'Starting Naadn Brahma…';
+      detail.textContent = status.detail || '';
+      const failed = status.phase === 'error';
+      bar.classList.toggle('hidden', failed);
+      retry.classList.toggle('hidden', !failed);
+    }
+    tick();
+    setInterval(tick, 400);
+  </script>
+</body>
+</html>
